@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\BaseController;
 use App\Services\Setting\SettingService;
 use App\Http\Requests\Backend\Setting\SettingStoreRequest;
+use App\Http\Requests\Backend\Setting\SettingUpdateRequest;
 
 class SettingController extends BaseController
 {
@@ -38,7 +39,7 @@ class SettingController extends BaseController
         return $this->sendResponse($setting, "Setting Show");
     }
 
-    public function update(SettingStoreRequest $request, $id)
+    public function update(SettingUpdateRequest $request, $id)
     {
         $this->authorizePermission($request->user(), 'setting_update', 'You have no permission for update this');
 

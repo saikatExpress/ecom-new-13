@@ -17,6 +17,7 @@ return new class extends Migration
             $table->json('value')->nullable();
 
             $table->string('type')->default('string');
+            $table->json('options')->nullable();
             $table->text('description')->nullable();
             $table->boolean('autoload')->default(false);
 

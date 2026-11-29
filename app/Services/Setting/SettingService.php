@@ -57,6 +57,10 @@ class SettingService
             $setting->setting_key = $request->setting_key;
             $setting->label       = $request->label;
             $setting->type        = $request->type;
+            $setting->description = $request->input('description');
+            $setting->options     = in_array($request->type, ['dropdown', 'select'], true)
+                ? $request->input('options')
+                : null;
             $setting->autoload    = $request->input('autoload', true);
 
             if ($request->type === 'image') {
@@ -71,7 +75,7 @@ class SettingService
 
             $setting->save();
 
-            return $setting;
+            return $this->formatSetting($setting);
         });
     }
 
@@ -83,7 +87,7 @@ class SettingService
             throw new CustomException('Setting Not Found');
         }
 
-        return $setting;
+        return $this->formatSetting($setting);
     }
 
     public function update($request, $id)
@@ -96,34 +100,55 @@ class SettingService
                 throw new CustomException('Setting Not Found');
             }
 
-            $duplicate = $this->model->where('group_name', $request->group_name)->where('setting_key', $request->setting_key)->where('id', '!=', $setting->id)->exists();
-
-            if ($duplicate) {
-                throw new CustomException('Setting key already exists in this group.');
-            }
+            $previousType  = $setting->type;
+            $previousValue = $setting->value;
 
             $setting->group_name  = $request->group_name;
             $setting->setting_key = $request->setting_key;
             $setting->label       = $request->label;
             $setting->type        = $request->type;
-            $setting->autoload    = $request->input('autoload',$setting->autoload);
+
+            if ($request->has('description')) {
+                $setting->description = $request->input('description');
+            }
+
+            if (in_array($request->type, ['dropdown', 'select'], true)) {
+                if ($request->has('options')) {
+                    $setting->options = $request->input('options');
+                }
+            } else {
+                $setting->options = null;
+            }
+
+            $setting->autoload = $request->input('autoload', $setting->autoload);
 
             if ($request->type === 'image') {
-
                 if ($request->hasFile('value')) {
-
-                    $setting->value = FileUploadHelper::replace($request->file('value'), $setting->value, 'settings');
+                    $setting->value = FileUploadHelper::replace($request->file('value'), $previousValue, 'settings');
+                } elseif ($previousType !== 'image') {
+                    throw new CustomException('Image file is required.');
                 }
-
             } else {
+                if ($previousType === 'image' && !empty($previousValue)) {
+                    FileUploadHelper::delete($previousValue);
+                }
 
                 $setting->value = $request->input('value');
             }
 
             $setting->save();
 
-            return $setting->fresh();
+            return $this->formatSetting($setting->fresh());
         });
+    }
+
+    private function formatSetting(Setting $setting): Setting
+    {
+        if ($setting->type === 'image' && !empty($setting->value)) {
+            $setting->value = FileUrlHelper::url($setting->value);
+        }
+
+        return $setting;
     }
 
     public function destroy($id)

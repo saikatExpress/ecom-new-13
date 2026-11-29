@@ -12,6 +12,7 @@ class Setting extends Model
         'label',
         'value',
         'type',
+        'options',
         'description',
         'autoload'
     ];
@@ -27,6 +28,7 @@ class Setting extends Model
     }
 
     protected $casts = [
+        'options'  => 'array',
         'autoload' => 'boolean'
     ];
 }

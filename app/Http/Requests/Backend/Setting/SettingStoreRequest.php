@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Backend\Setting;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class SettingStoreRequest extends FormRequest
 {
@@ -14,12 +15,24 @@ class SettingStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'group_name'  => ['required','string','max:100'],
-            'setting_key' => ['required','string','max:150'],
-            'label'       => ['required','string','max:255'],
-            'value'       => ['nullable'],
-            'type'        => ['required','string','in:string,number,boolean,email,textarea,image,color,select,url'],
-            'autoload'    => ['nullable','boolean'],
+            'group_name'      => ['required', 'string', 'max:100'],
+            'setting_key'     => ['required', 'string', 'max:150', Rule::unique('settings', 'setting_key')],
+            'label'           => ['required', 'string', 'max:255', Rule::unique('settings', 'label')],
+            'value'           => ['nullable'],
+            'type'            => ['required', 'string', 'in:string,number,boolean,email,textarea,image,color,select,dropdown,url'],
+            'description'     => ['nullable', 'string'],
+            'options'         => [
+                'nullable',
+                'array',
+                function ($attribute, $value, $fail) {
+                    if (in_array($this->input('type'), ['dropdown', 'select'], true) && empty($value)) {
+                        $fail('Please add at least one dropdown option.');
+                    }
+                },
+            ],
+            'options.*.label' => ['required_with:options', 'string', 'max:255'],
+            'options.*.value' => ['required_with:options', 'string', 'max:255'],
+            'autoload'        => ['nullable', 'boolean'],
         ];
     }
 }

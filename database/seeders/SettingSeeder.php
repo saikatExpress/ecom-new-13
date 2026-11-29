@@ -63,6 +63,13 @@ class SettingSeeder extends Seeder
             ],
             [
                 'group_name'  => 'general',
+                'setting_key' => 'maintenance_mode',
+                'label'       => 'Maintenance Mode',
+                'value'       => 0,
+                'type'        => 'boolean'
+            ],
+            [
+                'group_name'  => 'general',
                 'setting_key' => 'currency_code',
                 'label'       => 'Currency Code',
                 'value'       => 'BDT',
