@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('phone_hash', 64)->nullable();
             $table->string('user_token', 64)->nullable();
             $table->ipAddress('ip_address')->nullable();
-            $table->enum('action', ['allowed','violated','blocked']);
+            $table->enum('action', ['allowed','violated','blocked', 'unblocked']);
             $table->string('reason')->nullable();
             $table->unsignedInteger('violation_count')->default(0);
             $table->timestamps();

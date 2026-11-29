@@ -5,6 +5,7 @@ namespace App\Services\Order;
 use App\Enums\OrderStatusEnum;
 use App\Enums\StatusEnum;
 use App\Exceptions\CustomException;
+use App\Helpers\Order\IncompleteOrderHelper;
 use App\Helpers\Order\InvoiceHelper;
 use App\Helpers\Setting\SettingHelper;
 use App\Models\Order\Courier;
@@ -204,6 +205,8 @@ class CustomerOrderService
             $order->statuses()->create(['status_id' => $order->status_id]);
 
             $this->orderGuardService->recordAllowed($guardContext,$order->id);
+
+            IncompleteOrderHelper::deleteByPhone($request->phone_number);
 
             return $order;
         });

@@ -13,6 +13,7 @@ use App\Http\Controllers\Backend\Order\PaymentGatewayController;
 use App\Http\Controllers\Backend\Order\DeliveryGatewayController;
 use App\Http\Controllers\Backend\Order\DistrictController;
 use App\Http\Controllers\Backend\Order\FraudCheckerController;
+use App\Http\Controllers\Backend\Order\IncompleteOrderController;
 use App\Http\Controllers\Backend\Order\OrderController;
 use App\Http\Controllers\Backend\Order\OrderGuardSettingController;
 use App\Http\Controllers\Backend\Order\OrderNoteController;
@@ -127,10 +128,21 @@ Route::middleware('auth:sanctum')->group(function(){
         });
     });
 
+    Route::prefix('admin/incomplete-order')->group(function(){
+        Route::controller(IncompleteOrderController::class)->group(function(){
+            Route::get('/',                         'index');
+            Route::delete('/bulk-delete',           'bulkDelete');
+            Route::get('/{id}',                     'show');
+            Route::put('/{id}',                     'update');
+            Route::delete('/{id}',                  'destroy');
+        });
+    });
+
     Route::prefix('admin/block-user')->group(function(){
         Route::controller(BlockUserController::class)->group(function(){
-            Route::get('/',                                 'index');
-            Route::post('/{orderId}/permanent-block-phone', 'permanentlyBlockPhone');
+            Route::get('/',                                  'index');
+            Route::patch('{id}/unblock',                     'unblock');
+            Route::post('/{orderId}/permanent-block-phone',  'permanentlyBlockPhone');
         });
     });
 

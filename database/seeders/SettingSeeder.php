@@ -82,6 +82,13 @@ class SettingSeeder extends Seeder
                 'value'       => 30,
                 'type'        => 'number'
             ],
+            [
+                'group_name'  => 'general',
+                'setting_key' => 'customer_login',
+                'label'       => 'Customer Login',
+                'value'       => 1,
+                'type'        => 'boolean'
+            ],
 
             // Logo Setting
             [
@@ -115,69 +122,84 @@ class SettingSeeder extends Seeder
 
             // Theme & UI Settings (Frontend Customization)
             [
-                'group_name'  => 'theme',
-                'setting_key' => 'primary_color',
-                'label'       => 'Primary Color',
-                'value'       => '#FF5722', // Brand Color
-                'type'        => 'color'
+                [
+                    'group_name'  => 'theme',
+                    'setting_key' => 'primary_color',
+                    'label'       => 'Primary Color',
+                    'value'       => '#FF5722',
+                    'type'        => 'color',
+                ],
+                [
+                    'group_name'  => 'theme',
+                    'setting_key' => 'secondary_color',
+                    'label'       => 'Secondary Color',
+                    'value'       => '#212121',
+                    'type'        => 'color',
+                ],
+                [
+                    'group_name'  => 'theme',
+                    'setting_key' => 'background_color',
+                    'label'       => 'Background Color',
+                    'value'       => '#F8F9FA',
+                    'type'        => 'color',
+                ],
+                [
+                    'group_name'  => 'theme',
+                    'setting_key' => 'text_color',
+                    'label'       => 'Body Text Color',
+                    'value'       => '#333333',
+                    'type'        => 'color',
+                ],
+                [
+                    'group_name'  => 'theme',
+                    'setting_key' => 'border_color',
+                    'label'       => 'Border Color',
+                    'value'       => '#E5E7EB',
+                    'type'        => 'color',
+                ],
+                [
+                    'group_name'  => 'theme',
+                    'setting_key' => 'success_color',
+                    'label'       => 'Success Color',
+                    'value'       => '#16A34A',
+                    'type'        => 'color',
+                ],
+                [
+                    'group_name'  => 'theme',
+                    'setting_key' => 'danger_color',
+                    'label'       => 'Danger Color',
+                    'value'       => '#DC2626',
+                    'type'        => 'color',
+                ],
+                [
+                    'group_name'  => 'theme',
+                    'setting_key' => 'add_to_cart_button_text',
+                    'label'       => 'Add To Cart Text',
+                    'value'       => 'Add to Cart',
+                    'type'        => 'string',
+                ],
+                [
+                    'group_name'  => 'theme',
+                    'setting_key' => 'buy_now_button_text',
+                    'label'       => 'Buy Now Text',
+                    'value'       => 'Buy Now',
+                    'type'        => 'string',
+                ],
+                [
+                    'group_name'  => 'theme',
+                    'setting_key' => 'add_to_cart_button_color',
+                    'label'       => 'Add To Cart Button Color',
+                    'value'       => '#FF5722',
+                    'type'        => 'color',
+                ],
+                [
+                    'group_name'  => 'theme',
+                    'setting_key' => 'buy_now_button_color',
+                    'label'       => 'Buy Now Button Color',
+                    'value'       => '#16A34A',
+                    'type'        => 'color',
+                ],
             ],
-            [
-                'group_name'  => 'theme',
-                'setting_key' => 'secondary_color',
-                'label'       => 'Secondary Color',
-                'value'       => '#212121', // Dark Gray
-                'type'        => 'color'
-            ],
-            [
-                'group_name'  => 'theme',
-                'setting_key' => 'background_color',
-                'label'       => 'Background Color',
-                'value'       => '#F8F9FA',
-                'type'        => 'color'
-            ],
-            [
-                'group_name'  => 'theme',
-                'setting_key' => 'text_color',
-                'label'       => 'Body Text Color',
-                'value'       => '#333333',
-                'type'        => 'color'
-            ],
-            [
-                'group_name'  => 'theme',
-                'setting_key' => 'heading_font',
-                'label'       => 'Heading Font Family',
-                'value'       => 'Poppins, sans-serif',
-                'type'        => 'string'
-            ],
-            [
-                'group_name'  => 'theme',
-                'setting_key' => 'body_font',
-                'label'       => 'Body Font Family',
-                'value'       => 'Roboto, sans-serif',
-                'type'        => 'string'
-            ],
-            [
-                'group_name'  => 'theme',
-                'setting_key' => 'add_to_cart_button_text',
-                'label'       => 'Add To Cart Text',
-                'value'       => 'Add to Cart',
-                'type'        => 'string'
-            ],
-            [
-                'group_name'  => 'theme',
-                'setting_key' => 'buy_now_button_text',
-                'label'       => 'Buy Now Text',
-                'value'       => 'Buy Now',
-                'type'        => 'string'
-            ],
-            [
-                'group_name'  => 'theme',
-                'setting_key' => 'header_layout',
-                'label'       => 'Header Layout Style',
-                'value'       => 'style_1', // Can be style_1, style_2 etc.
-                'type'        => 'select'
-            ],
-
             // Product & Catalog Settings
             [
                 'group_name'  => 'product',
@@ -273,6 +295,43 @@ class SettingSeeder extends Seeder
                 'label'       => 'SSLCommerz Enabled',
                 'value'       => false,
                 'type'        => 'boolean'
+            ],
+
+            // Header & Footer
+            [
+                'group_name'  => 'header & footer',
+                'setting_key' => 'use_top_header',
+                'label'       => 'Use Top Header',
+                'value'       => 1,
+                'type'        => 'boolean'
+            ],
+            [
+                'group_name'  => 'header & footer',
+                'setting_key' => 'phone_number',
+                'label'       => 'Phone Number',
+                'value'       => '01600000000',
+                'type'        => 'string'
+            ],
+            [
+                'group_name'  => 'header & footer',
+                'setting_key' => 'whatsapp_number',
+                'label'       => 'Whatsapp Number',
+                'value'       => '01600000000',
+                'type'        => 'string'
+            ],
+            [
+                'group_name'  => 'header & footer',
+                'setting_key' => 'email',
+                'label'       => 'Email',
+                'value'       => 'info@gmail.com',
+                'type'        => 'string'
+            ],
+            [
+                'group_name'  => 'header & footer',
+                'setting_key' => 'footer_text',
+                'label'       => 'Footer Text',
+                'value'       => "Bangladesh's trusted single-vendor marketplace for electronics, fashion, and essentials with fast delivery.",
+                'type'        => 'textarea'
             ],
 
             // Social Media Links

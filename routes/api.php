@@ -10,6 +10,7 @@ use App\Http\Controllers\Frontend\CMS\SliderController;
 use App\Http\Controllers\Frontend\Order\CouponController;
 use App\Http\Controllers\Frontend\Order\CustomerOrderController;
 use App\Http\Controllers\Frontend\Order\DeliveryGatewayController;
+use App\Http\Controllers\Frontend\Order\IncompleteOrderController;
 use App\Http\Controllers\Frontend\Order\OrderGuardSettingController;
 use App\Http\Controllers\Frontend\Order\PaymentGatewayController;
 use App\Http\Controllers\Frontend\Product\BrandController;
@@ -75,6 +76,12 @@ Route::prefix('order')->group(function(){
     Route::controller(CustomerOrderController::class)->group(function(){
         Route::post('/',    'store');
         Route::get('/{id}', 'show');
+    });
+});
+
+Route::prefix('incomplete-order')->group(function(){
+    Route::controller(IncompleteOrderController::class)->group(function(){
+        Route::post('/', 'store');
     });
 });
 

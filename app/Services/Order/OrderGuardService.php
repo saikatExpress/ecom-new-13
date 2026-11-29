@@ -230,25 +230,32 @@ class OrderGuardService
 
     private function createAutomaticBlock(string $type,string $value,string $reason,?string $phoneNumber,OrderGuardSetting $setting): void
     {
-
         $hasDuration = $setting->block_duration_value && $setting->block_duration_unit;
 
         $expiresAt = null;
 
         if ($hasDuration) {
-            $expiresAt = $this->addDuration(now(),$setting->block_duration_value,$setting->block_duration_unit);
+            $expiresAt = $this->addDuration(
+                now(),
+                $setting->block_duration_value,
+                $setting->block_duration_unit
+            );
         }
 
-        OrderGuardBlock::create([
-            'type'         => $type,
-            'value'        => $value,
-            'phone_number' => $type === 'phone' ? $phoneNumber : null,
-            'reason'       => $reason,
-            'block_type'   => $hasDuration ? 'temporary' : 'permanent',
-            'source'       => 'system',
-            'expires_at'   => $expiresAt,
-            'is_active'    => true,
-        ]);
+        OrderGuardBlock::updateOrCreate(
+            [
+                'type' => $type,
+                'value' => $value,
+            ],
+            [
+                'phone_number' => $type === 'phone' ? $phoneNumber : null,
+                'reason'       => $reason,
+                'block_type'   => $hasDuration ? 'temporary' : 'permanent',
+                'source'       => 'system',
+                'expires_at'   => $expiresAt,
+                'is_active'    => true,
+            ]
+        );
     }
 
     private function addDuration(Carbon $date,int $value,string $unit): Carbon {

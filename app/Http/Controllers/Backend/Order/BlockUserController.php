@@ -32,4 +32,11 @@ class BlockUserController extends BaseController
             'data' => $block,
         ]);
     }
+
+    public function unblock($id)
+    {
+        $block = $this->service->unblock($id);
+
+        return $this->sendResponse($block, "'Customer unblocked successfully.'");
+    }
 }
