@@ -21,16 +21,15 @@ class AuthService
         private OtpService $otpService
     ) {}
 
-    public function login($request): array
+    public function login($request)
     {
-        $key = strtolower($request->phone_number) . '|' . $request->ip();
+        $login = strtolower(trim($request->login));
+
+        $key = $login . '|' . $request->ip();
 
         if (RateLimiter::tooManyAttempts($key, 5)) {
 
-            $this->loginHistoryService->rateLimited(
-                $request->phone_number,
-                $request
-            );
+            $this->loginHistoryService->rateLimited($request->login,$request);
 
             $seconds = RateLimiter::availableIn($key);
 
@@ -41,22 +40,25 @@ class AuthService
         }
 
         $user = $this->model
-            ->newQuery()
-            ->with('roles.permissions')
-            ->withTrashed()
-            ->where('phone_number', $request->phone_number)
-            ->first();
+        ->newQuery()
+        ->with('roles.permissions')
+        ->withTrashed()
+        ->where(function ($query) use ($login) {
+            $query->where('phone_number', $login)
+                ->orWhere('email', $login);
+        })
+        ->first();
 
-        if (! $user) {
+        if (!$user) {
 
             RateLimiter::hit($key, 300);
 
-            $this->loginHistoryService->userNotFound($request->phone_number,$request);
+            $this->loginHistoryService->userNotFound($request->login,$request);
 
             throw new CustomException('Phone number or password is incorrect.');
         }
 
-        if (! Hash::check($request->password, $user->password)) {
+        if (!Hash::check($request->password, $user->password)) {
 
             RateLimiter::hit($key, 300);
 
