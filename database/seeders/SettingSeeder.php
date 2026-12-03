@@ -91,6 +91,135 @@ class SettingSeeder extends Seeder
             ],
             [
                 'group_name'  => 'general',
+                'setting_key' => 'time_zone',
+                'label'       => 'Time Zone',
+                'value'       => 'Asia/Dhaka',
+                'type'        => 'dropdown',
+                'options'     => [
+                    [
+                        'label' => '(UTC-12:00) Baker Island',
+                        'value' => 'Etc/GMT+12',
+                    ],
+                    [
+                        'label' => '(UTC-11:00) American Samoa',
+                        'value' => 'Pacific/Pago_Pago',
+                    ],
+                    [
+                        'label' => '(UTC-10:00) Hawaii',
+                        'value' => 'Pacific/Honolulu',
+                    ],
+                    [
+                        'label' => '(UTC-09:00) Alaska',
+                        'value' => 'America/Anchorage',
+                    ],
+                    [
+                        'label' => '(UTC-08:00) Los Angeles',
+                        'value' => 'America/Los_Angeles',
+                    ],
+                    [
+                        'label' => '(UTC-07:00) Denver',
+                        'value' => 'America/Denver',
+                    ],
+                    [
+                        'label' => '(UTC-06:00) Chicago',
+                        'value' => 'America/Chicago',
+                    ],
+                    [
+                        'label' => '(UTC-05:00) New York',
+                        'value' => 'America/New_York',
+                    ],
+                    [
+                        'label' => '(UTC-04:00) Caracas',
+                        'value' => 'America/Caracas',
+                    ],
+                    [
+                        'label' => '(UTC-03:00) Buenos Aires',
+                        'value' => 'America/Argentina/Buenos_Aires',
+                    ],
+                    [
+                        'label' => '(UTC-01:00) Azores',
+                        'value' => 'Atlantic/Azores',
+                    ],
+                    [
+                        'label' => '(UTC+00:00) London',
+                        'value' => 'Europe/London',
+                    ],
+                    [
+                        'label' => '(UTC+01:00) Paris',
+                        'value' => 'Europe/Paris',
+                    ],
+                    [
+                        'label' => '(UTC+02:00) Cairo',
+                        'value' => 'Africa/Cairo',
+                    ],
+                    [
+                        'label' => '(UTC+03:00) Riyadh',
+                        'value' => 'Asia/Riyadh',
+                    ],
+                    [
+                        'label' => '(UTC+03:30) Tehran',
+                        'value' => 'Asia/Tehran',
+                    ],
+                    [
+                        'label' => '(UTC+04:00) Dubai',
+                        'value' => 'Asia/Dubai',
+                    ],
+                    [
+                        'label' => '(UTC+05:00) Karachi',
+                        'value' => 'Asia/Karachi',
+                    ],
+                    [
+                        'label' => '(UTC+05:30) Kolkata',
+                        'value' => 'Asia/Kolkata',
+                    ],
+                    [
+                        'label' => '(UTC+05:45) Kathmandu',
+                        'value' => 'Asia/Kathmandu',
+                    ],
+                    [
+                        'label' => '(UTC+06:00) Dhaka',
+                        'value' => 'Asia/Dhaka',
+                    ],
+                    [
+                        'label' => '(UTC+06:30) Yangon',
+                        'value' => 'Asia/Yangon',
+                    ],
+                    [
+                        'label' => '(UTC+07:00) Bangkok',
+                        'value' => 'Asia/Bangkok',
+                    ],
+                    [
+                        'label' => '(UTC+08:00) Singapore',
+                        'value' => 'Asia/Singapore',
+                    ],
+                    [
+                        'label' => '(UTC+08:00) Hong Kong',
+                        'value' => 'Asia/Hong_Kong',
+                    ],
+                    [
+                        'label' => '(UTC+09:00) Tokyo',
+                        'value' => 'Asia/Tokyo',
+                    ],
+                    [
+                        'label' => '(UTC+09:30) Adelaide',
+                        'value' => 'Australia/Adelaide',
+                    ],
+                    [
+                        'label' => '(UTC+10:00) Sydney',
+                        'value' => 'Australia/Sydney',
+                    ],
+                    [
+                        'label' => '(UTC+12:00) Auckland',
+                        'value' => 'Pacific/Auckland',
+                    ],
+                    [
+                        'label' => '(UTC+00:00) UTC',
+                        'value' => 'UTC',
+                    ],
+                ],
+            ],
+            [
+                'group_name'  => 'general',
                 'setting_key' => 'customer_login',
                 'label'       => 'Customer Login',
                 'value'       => 1,
@@ -257,6 +386,23 @@ class SettingSeeder extends Seeder
                 'value'       => true,
                 'type'        => 'boolean'
             ],
+            [
+                'group_name'  => 'product',
+                'setting_key' => 'product_sorting',
+                'label'       => 'Product Sorting',
+                'value'       => 'low_to_high',
+                'type'        => 'dropdown',
+                'options'     => [
+                    [
+                        'label' => 'Price Low To High',
+                        'value' => 'low_to_high',
+                    ],
+                    [
+                        'label' => 'Price High To Low',
+                        'value' => 'high_to_low',
+                    ],
+                ],
+            ],
 
             // Shipping Settings
             [
@@ -335,28 +481,39 @@ class SettingSeeder extends Seeder
             ],
             [
                 'group_name'  => 'header & footer',
+                'setting_key' => 'facebook_page_link',
+                'label'       => 'Facebook Page Link',
+                'value'       => "https://www.facebook.com/profile.php?id=61596142385917",
+                'type'        => 'string'
+            ],
+            [
+                'group_name'  => 'header & footer',
+                'setting_key' => 'instagram_link',
+                'label'       => 'Instagram Link',
+                'value'       => "https://www.instagram.com/",
+                'type'        => 'string'
+            ],
+            [
+                'group_name'  => 'header & footer',
+                'setting_key' => 'tiktok_link',
+                'label'       => 'Tiktok Link',
+                'value'       => "https://www.tiktok.com/explore",
+                'type'        => 'string'
+            ],
+            [
+                'group_name'  => 'header & footer',
+                'setting_key' => 'youtube_link',
+                'label'       => 'Youtube Link',
+                'value'       => "https://www.youtube.com/",
+                'type'        => 'string'
+            ],
+            [
+                'group_name'  => 'header & footer',
                 'setting_key' => 'footer_text',
                 'label'       => 'Footer Text',
                 'value'       => "Bangladesh's trusted single-vendor marketplace for electronics, fashion, and essentials with fast delivery.",
                 'type'        => 'textarea'
             ],
-
-            // Social Media Links
-            [
-                'group_name'  => 'social',
-                'setting_key' => 'facebook_url',
-                'label'       => 'Facebook URL',
-                'value'       => 'https://facebook.com/myecommerce',
-                'type'        => 'url'
-            ],
-            [
-                'group_name'  => 'social',
-                'setting_key' => 'youtube_url',
-                'label'       => 'YouTube URL',
-                'value'       => 'https://youtube.com/myecommerce',
-                'type'        => 'url'
-            ],
-
             // SEO & Analytics
             [
                 'group_name'  => 'seo',
