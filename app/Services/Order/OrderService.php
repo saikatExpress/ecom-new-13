@@ -8,6 +8,7 @@ use App\Exceptions\CustomException;
 use App\Helpers\Order\InvoiceHelper;
 use App\Helpers\Order\PathaoHelper;
 use App\Helpers\Order\SteadfastHelper;
+use App\Models\Order\IncompleteOrder;
 use App\Models\Order\Order;
 use App\Models\Order\OrderStatus;
 use App\Models\Order\Status;
@@ -263,6 +264,21 @@ class OrderService
             $order->delivery_charge     = $request->input('delivery_charge', 0);
 
             $order->save();
+
+            if ($request->boolean('is_incomplete') && $request->filled('incomplete_order_id')) {
+                $incompleteOrder = IncompleteOrder::query()->lockForUpdate()->find($request->incomplete_order_id);
+
+                if ($incompleteOrder) {
+                    if ($incompleteOrder->status === 'converted') {
+                        throw new CustomException('Incomplete order already converted.');
+                    }
+
+                    $incompleteOrder->update([
+                        'status'            => 'converted',
+                        'converted_order_id' => $order->id,
+                    ]);
+                }
+            }
 
             $totalBuyPrice  = 0;
             $totalMrp       = 0;

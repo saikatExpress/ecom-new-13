@@ -32,6 +32,7 @@ return new class extends Migration
             $table->string('invoice_number', 150)->unique();
             $table->string('ip_address')->nullable();
             $table->boolean('is_duplicate')->default(false);
+            $table->boolean('is_incomplete')->default(false);
             $table->string('note', 1024)->nullable();
             $table->timestamp('order_date');
             $table->timestamp('prepared_at')->nullable();
