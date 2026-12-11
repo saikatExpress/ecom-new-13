@@ -25,6 +25,8 @@ return [
             'brand'           => 'c,r,u,d',
             'attribute'       => 'c,r,u,d',
             'attribute_value' => 'c,r,u,d',
+            'catalog_type'    => 'c,r,u,d',
+            'catalog'         => 'c,r,u,d',
         ],
 
         'order' => [
@@ -92,6 +94,8 @@ return [
                 'brand'           => 'c,r,u,d',
                 'attribute'       => 'c,r,u,d',
                 'attribute_value' => 'c,r,u,d',
+                'catalog_type'    => 'c,r,u,d',
+                'catalog'         => 'c,r,u,d',
             ],
 
             'order' => [
