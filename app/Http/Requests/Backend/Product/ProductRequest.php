@@ -34,7 +34,7 @@ class ProductRequest extends FormRequest
             'meta_keywords'                 => ['nullable', 'string'],
             'status'                        => ['required', 'string', 'in:active,inactive'],
             'gallery_images'                => ['nullable', 'array'],
-            'gallery_images.*'              => ['image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'gallery_images.*'              => ['image', 'mimes:jpeg,png,jpg,webp', 'max:4048'],
             'variants'                      => ['nullable', 'array'],
             'variants.*.sku'                => ['nullable', 'string', 'max:100', 'distinct'],
             'variants.*.buy_price'          => ['nullable', 'numeric', 'min:0'],

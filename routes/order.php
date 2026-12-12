@@ -14,6 +14,7 @@ use App\Http\Controllers\Backend\Order\DeliveryGatewayController;
 use App\Http\Controllers\Backend\Order\DistrictController;
 use App\Http\Controllers\Backend\Order\FraudCheckerController;
 use App\Http\Controllers\Backend\Order\IncompleteOrderController;
+use App\Http\Controllers\Backend\Order\LatestOrderController;
 use App\Http\Controllers\Backend\Order\OrderController;
 use App\Http\Controllers\Backend\Order\OrderGuardSettingController;
 use App\Http\Controllers\Backend\Order\OrderNoteController;
@@ -198,6 +199,12 @@ Route::middleware('auth:sanctum')->group(function(){
             Route::patch('/{id}/restore',           'restore');
             Route::get('/search-by/phone-number',   'searchByPhoneNumber');
             Route::delete('/permanent-delete/{id}', 'permanentDelete');
+        });
+    });
+
+    Route::prefix('admin/latest/order')->group(function(){
+        Route::controller(LatestOrderController::class)->group(function(){
+            Route::get('/', 'index');
         });
     });
 
