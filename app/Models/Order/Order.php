@@ -4,6 +4,7 @@ namespace App\Models\Order;
 
 use App\Models\User;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -95,5 +96,10 @@ class Order extends BaseModel
     public function guardLogs()
     {
         return $this->hasMany(OrderGuardLog::class);
+    }
+
+    public function metaOrder(): HasOne
+    {
+        return $this->hasOne(MetaOrder::class);
     }
 }

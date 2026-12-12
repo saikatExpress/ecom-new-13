@@ -86,6 +86,31 @@ class CustomerOrderService
 
             $order->save();
 
+            // Meta Order Data
+            if ($request->filled('utm_id')) {
+
+                $trackingFields = [
+                    'fbclid',
+                    'utm_source',
+                    'utm_medium',
+                    'utm_id',
+                    'utm_content',
+                    'utm_term',
+                    'utm_campaign',
+                ];
+
+                $trackingData = [];
+
+                foreach ($trackingFields as $field) {
+                    if ($request->filled($field)) {
+                        $trackingData[$field] = $request->input($field);
+                    }
+                }
+
+                $order->metaOrder()->create($trackingData);
+            }
+            // Meta Order Data
+
             $order->guardDetails()->create($guardContext);
 
             $totalBuyPrice  = 0;
