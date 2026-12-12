@@ -8,6 +8,7 @@ use App\Exceptions\CustomException;
 use App\Helpers\Order\InvoiceHelper;
 use App\Helpers\Order\PathaoHelper;
 use App\Helpers\Order\SteadfastHelper;
+use App\Helpers\Setting\SettingHelper;
 use App\Models\Order\IncompleteOrder;
 use App\Models\Order\Order;
 use App\Models\Order\OrderStatus;
@@ -280,6 +281,11 @@ class OrderService
                 }
             }
 
+            $isStockMaintain      = filter_var(SettingHelper::setting('is_stock_maintain', 0), FILTER_VALIDATE_BOOLEAN);
+            $isNegativeStockAllow = filter_var(SettingHelper::setting('is_negative_stock_allow', 0), FILTER_VALIDATE_BOOLEAN);
+            $shouldUpdateStock    = $isStockMaintain && ((int) $order->status_id === OrderStatusEnum::APPROVED);
+            $shouldValidateStock  = $shouldUpdateStock && !$isNegativeStockAllow;
+
             $totalBuyPrice  = 0;
             $totalMrp       = 0;
             $totalDiscount  = 0;
@@ -300,7 +306,7 @@ class OrderService
                         throw new CustomException("The selected variant does not belong to product {$product->id}.");
                     }
 
-                    if ($variant->current_stock < $item['quantity']) {
+                    if ($shouldValidateStock && $variant->current_stock < $item['quantity']) {
                         throw new CustomException("Insufficient stock for {$product->name}.");
                     }
 
@@ -319,16 +325,18 @@ class OrderService
 
                     $variantName = collect($variantOptions)->map(fn ($value, $key) => "{$key}: {$value}")->implode(', ');
 
-                    $variant->decrement('current_stock', $item['quantity']);
+                    if ($shouldUpdateStock) {
+                        $variant->decrement('current_stock', $item['quantity']);
+                    }
 
-                    $variant->increment('total_sell_quantity',$item['quantity']);
+                    $variant->increment('total_sell_quantity', $item['quantity']);
 
                 } else {
                     if ($product->variants()->where('status', StatusEnum::ACTIVE)->exists()) {
                         throw new CustomException("Product {$product->name} requires a variant.");
                     }
 
-                    if ($product->current_stock < $item['quantity']) {
+                    if ($shouldValidateStock && $product->current_stock < $item['quantity']) {
                         throw new CustomException("Insufficient stock for {$product->name}.");
                     }
 
@@ -340,7 +348,9 @@ class OrderService
                     $variantOptions = null;
                     $variantName = null;
 
-                    $product->decrement('current_stock',$item['quantity']);
+                    if ($shouldUpdateStock) {
+                        $product->decrement('current_stock', $item['quantity']);
+                    }
                 }
 
                 $product->increment('total_sell_quantity',$item['quantity']);
@@ -620,17 +630,20 @@ class OrderService
 
             $order = $this->model::query()->lockForUpdate()->find($id);
 
-            if ($request->filled('idempotency_key') && $order->idempotency_key === $request->idempotency_key) {
-                throw new CustomException('This order has already been updated.');
-            }
-
             if (!$order) {
                 throw new CustomException('Order Not Found');
             }
 
+            if ($request->filled('idempotency_key') && $order->idempotency_key === $request->idempotency_key) {
+                throw new CustomException('This order has already been updated.');
+            }
+
             $data = $request->validated();
 
-            $oldStatusId = $order->status_id;
+            $oldStatusId          = $order->status_id;
+            $isStockMaintain      = filter_var(SettingHelper::setting('is_stock_maintain', 0), FILTER_VALIDATE_BOOLEAN);
+            $isNegativeStockAllow = filter_var(SettingHelper::setting('is_negative_stock_allow', 0), FILTER_VALIDATE_BOOLEAN);
+            $wasStockDeducted     = $isStockMaintain && ((int) $oldStatusId === OrderStatusEnum::APPROVED);
 
             $oldDetails = $order->details()->lockForUpdate()->get();
 
@@ -640,8 +653,10 @@ class OrderService
                     $variant = ProductVariant::query()->lockForUpdate()->find($detail->product_variant_id);
 
                     if ($variant) {
-                        $variant->increment('current_stock',$detail->quantity);
-                        $variant->decrement('total_sell_quantity',$detail->quantity);
+                        if ($wasStockDeducted) {
+                            $variant->increment('current_stock', $detail->quantity);
+                        }
+                        $variant->decrement('total_sell_quantity', $detail->quantity);
                     }
                 }
 
@@ -649,9 +664,11 @@ class OrderService
                     $product = Product::query()->lockForUpdate()->find($detail->product_id);
 
                     if ($product) {
-                        $product->increment('current_stock',$detail->quantity);
+                        if ($wasStockDeducted) {
+                            $product->increment('current_stock', $detail->quantity);
+                        }
 
-                        $product->decrement('total_sell_quantity',$detail->quantity);
+                        $product->decrement('total_sell_quantity', $detail->quantity);
                     }
                 }
             }
@@ -692,6 +709,9 @@ class OrderService
                 'status'              => $data['status'] ?? $order->status,
             ]);
 
+            $shouldUpdateStock   = $isStockMaintain && ((int) $order->status_id === OrderStatusEnum::APPROVED);
+            $shouldValidateStock = $shouldUpdateStock && !$isNegativeStockAllow;
+
             $totalBuyPrice  = 0;
             $totalMrp       = 0;
             $totalDiscount  = 0;
@@ -715,7 +735,7 @@ class OrderService
                         throw new CustomException("Selected variant does not belong to product {$product->name}");
                     }
 
-                    if ($variant->current_stock < $item['quantity']) {
+                    if ($shouldValidateStock && $variant->current_stock < $item['quantity']) {
                         throw new CustomException("Insufficient stock for {$product->name}");
                     }
 
@@ -734,7 +754,9 @@ class OrderService
 
                     $variantName = collect($variantOptions)->map(fn ($value, $key) => "{$key}: {$value}")->implode(', ');
 
-                    $variant->decrement('current_stock', $item['quantity']);
+                    if ($shouldUpdateStock) {
+                        $variant->decrement('current_stock', $item['quantity']);
+                    }
 
                     $variant->increment('total_sell_quantity', $item['quantity']);
                 }else {
@@ -744,7 +766,7 @@ class OrderService
                         throw new CustomException("Product {$product->name} requires a variant.");
                     }
 
-                    if ($product->current_stock < $item['quantity']) {
+                    if ($shouldValidateStock && $product->current_stock < $item['quantity']) {
                         throw new CustomException("Insufficient stock for {$product->name}");
                     }
 
@@ -756,7 +778,9 @@ class OrderService
                     $variantOptions = null;
                     $variantName = null;
 
-                    $product->decrement('current_stock',$item['quantity']);
+                    if ($shouldUpdateStock) {
+                        $product->decrement('current_stock', $item['quantity']);
+                    }
                 }
 
                 $product->increment('total_sell_quantity',$item['quantity']);
